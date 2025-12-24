@@ -1,0 +1,5 @@
+git clone --depth 1 --branch v6.18-rc7 https://github.com/torvalds/linux.git
+
+for i in 000{1,2,3,4,5,6}-*; do
+    patch -d linux -p1 < $i
+done

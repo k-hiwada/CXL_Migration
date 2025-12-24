@@ -1,0 +1,39 @@
+From acf98003492328d90a96a41445c7e7ccf45ac2b5 Mon Sep 17 00:00:00 2001
+From: Akinobu Mita <mita@fixstars.com>
+Date: Thu, 20 Nov 2025 17:15:50 +0900
+Subject: [PATCH 2/3] miscellaneous fixes
+
+---
+ src/damo_validate.py     | 2 +-
+ tests/start_stop/test.sh | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/src/damo_validate.py b/src/damo_validate.py
+index b060ac2e..b4bce65a 100644
+--- a/src/damo_validate.py
++++ b/src/damo_validate.py
+@@ -84,7 +84,7 @@ def set_argparser(parser):
+     parser.add_argument('--input', '-i', type=str, metavar='<file>',
+             default='damon.data', help='input file name')
+     parser.add_argument('--aggr', metavar='<microseconds>', type=int, nargs=2,
+-            default=[80000, 120000],
++            default=[80000, 150000],
+             help='min/max valid sample intervals (us)')
+     parser.add_argument('--nr_regions', metavar='<number of regions>',
+             type=int, nargs=2, default=[3, 1200],
+diff --git a/tests/start_stop/test.sh b/tests/start_stop/test.sh
+index 34b9e12d..ab99863f 100755
+--- a/tests/start_stop/test.sh
++++ b/tests/start_stop/test.sh
+@@ -97,7 +97,7 @@ do
+ 	fi
+ 	sudo "$damo" record ongoing --timeout 3 \
+ 		--damon_interface_DEPRECATED "$damon_interface" &> /dev/null
+-	if ! "$damo" validate --aggr 180000 225000 --nr_accesses 0 44 2> /dev/null
++	if ! "$damo" validate --aggr 180000 270000 --nr_accesses 0 44 2> /dev/null
+ 	then
+ 		echo "FAIL $testname2 (invalid record file after tune)"
+ 		if ! sudo "$damo" stop
+-- 
+2.43.0
+

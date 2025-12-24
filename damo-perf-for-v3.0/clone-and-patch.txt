@@ -1,0 +1,5 @@
+git clone --depth 1 --branch v3.0.6 https://github.com/damonitor/damo.git
+
+for i in 000{1,2}-*; do
+    patch -d damo -p1 < $i
+done
